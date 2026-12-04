@@ -41,7 +41,7 @@ class ResizePartitionStep(Step):
         if ps.returncode != 0:
             return StepResult(
                 succeeded=False,
-                error_text="Failed to resize partition",
+                error_text=f"Failed to resize partition: {ps.returncode}",
                 debug_text=debug_text,
             )
         partition_table = ps.stdout.strip()
@@ -65,7 +65,7 @@ class ResizePartitionStep(Step):
         if ps.returncode != 0:
             return StepResult(
                 succeeded=False,
-                error_text="Failed to retrieve old Disk ID",
+                error_text=f"Failed to retrieve old Disk ID: {ps.returncode}",
                 debug_text=debug_text,
             )
         disk_id_re = re.compile(r"^Disk identifier: 0x(?P<ident>[a-f0-9]{8})$")
@@ -100,7 +100,7 @@ class ResizePartitionStep(Step):
         if ps.returncode != 0:
             return StepResult(
                 succeeded=False,
-                error_text="Failed to resize partition",
+                error_text=f"Failed to resize partition: {ps.returncode}",
                 debug_text=debug_text,
             )
 
@@ -114,7 +114,9 @@ class ResizePartitionStep(Step):
         if ps.returncode >= uncorrected_errors_rc:
             return StepResult(
                 succeeded=False,
-                error_text="Failed to check partition after part resize",
+                error_text=(
+                    f"Failed to check partition after part resize: {ps.returncode}"
+                ),
                 debug_text=debug_text,
             )
 
@@ -128,7 +130,7 @@ class ResizePartitionStep(Step):
         if ps.returncode != 0:
             return StepResult(
                 succeeded=False,
-                error_text="Failed to resize filesystem",
+                error_text=f"Failed to resize filesystem: {ps.returncode}",
                 debug_text=debug_text,
             )
 
@@ -142,7 +144,9 @@ class ResizePartitionStep(Step):
         if ps.returncode >= uncorrected_errors_rc:
             return StepResult(
                 succeeded=False,
-                error_text="Failed to check partition after filesystem resize",
+                error_text=(
+                    f"Failed to check part after filesystem resize: {ps.returncode}"
+                ),
                 debug_text=debug_text,
             )
 
@@ -157,7 +161,7 @@ class ResizePartitionStep(Step):
         if ps.returncode != 0:
             return StepResult(
                 succeeded=False,
-                error_text="Failed to change disk ID",
+                error_text=f"Failed to change disk ID: {ps.returncode}",
                 debug_text=debug_text,
             )
 

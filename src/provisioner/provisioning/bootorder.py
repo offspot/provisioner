@@ -20,7 +20,7 @@ class BootOrderStep(Step):
             logger.exception(exc)
             return StepResult(
                 succeeded=False,
-                error_text="Failed to update EEPROM",
+                error_text=f"Failed to update EEPROM: {exc!s}",
                 debug_text=str(exc),
             )
 

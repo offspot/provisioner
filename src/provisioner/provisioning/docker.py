@@ -66,10 +66,10 @@ class DockerStep(Step):
         try:
             self.mountpoint = mount_to_temp(root_part_dev, rw=True)
             mountpoint = self.mountpoint
-        except Exception:
+        except Exception as exc:
             return StepResult(
                 succeeded=False,
-                error_text="Failed to mount root partition",
+                error_text=f"Failed to mount root partition: {exc!s}",
                 debug_text=debug_text,
             )
         else:
@@ -78,11 +78,11 @@ class DockerStep(Step):
         # mount data partition under its data/
         try:
             mount(data_part_dev, mountpoint.joinpath("data"), rw=True)
-        except Exception:
+        except Exception as exc:
             self.unmount_everything(verbose=verbose)
             return StepResult(
                 succeeded=False,
-                error_text="Failed to mount data partition",
+                error_text=f"Failed to mount data partition: {exc!s}",
                 debug_text=debug_text,
             )
 
@@ -94,11 +94,11 @@ class DockerStep(Step):
                         Path(f"/usr/bin/cgroupfs-{name}"),
                         mountpoint.joinpath(f"usr/bin/cgroupfs-{name}"),
                     )
-        except Exception:
+        except Exception as exc:
             self.unmount_everything(verbose=verbose)
             return StepResult(
                 succeeded=False,
-                error_text="Failed to copy cgroupfs-mount scripts",
+                error_text=f"Failed to copy cgroupfs-mount scripts: {exc!s}",
                 debug_text=debug_text,
             )
 
@@ -111,7 +111,7 @@ class DockerStep(Step):
             self.unmount_everything(verbose=verbose)
             return StepResult(
                 succeeded=False,
-                error_text="Failed to mount proc into chroot",
+                error_text=f"Failed to mount proc into chroot: {ps.returncode}",
                 debug_text=debug_text,
             )
         ps = run_step_command(
@@ -122,7 +122,7 @@ class DockerStep(Step):
             self.unmount_everything(verbose=verbose)
             return StepResult(
                 succeeded=False,
-                error_text="Failed to mount sysfs into chroot",
+                error_text=f"Failed to mount sysfs into chroot: {ps.returncode}",
                 debug_text=debug_text,
             )
 
@@ -134,7 +134,7 @@ class DockerStep(Step):
             self.unmount_everything(verbose=verbose)
             return StepResult(
                 succeeded=False,
-                error_text="Failed to rbind-mount /dev into chroot",
+                error_text=f"Failed to rbind-mount /dev into chroot: {ps.returncode}",
                 debug_text=debug_text,
             )
 
@@ -144,11 +144,11 @@ class DockerStep(Step):
                 Path("/etc/resolv.conf"),
                 mountpoint.joinpath("etc/resolv.conf"),
             )
-        except Exception:
+        except Exception as exc:
             self.unmount_everything(verbose=verbose)
             return StepResult(
                 succeeded=False,
-                error_text="Failed to copy resolv.conf",
+                error_text=f"Failed to copy resolv.conf: {exc!s}",
                 debug_text=debug_text,
             )
 
@@ -164,7 +164,7 @@ class DockerStep(Step):
             logger.exception(exc)
             return StepResult(
                 succeeded=False,
-                error_text="Failed to copy images loader script",
+                error_text=f"Failed to copy images loader script: {exc!s}",
                 debug_text=debug_text,
             )
         if verbose:
@@ -190,7 +190,7 @@ class DockerStep(Step):
             self.unmount_everything(verbose=verbose)
             return StepResult(
                 succeeded=False,
-                error_text="Failed to run chroot loader script",
+                error_text=f"Failed to run chroot loader script: {ps.returncode}",
                 debug_text=debug_text,
             )
 

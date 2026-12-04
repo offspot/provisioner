@@ -330,7 +330,7 @@ class PiImagerStep(Step):
         if ps.returncode != 0:
             return StepResult(
                 succeeded=False,
-                error_text="Failed to flash image to disk",
+                error_text=f"Failed to flash image to disk: {ps.returncode}",
                 debug_text=f"{fpath=}, {target=}",
                 imager_stats=stats,
             )

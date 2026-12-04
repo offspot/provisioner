@@ -36,7 +36,7 @@ class EnableChargerStep(Step):
         except Exception as exc:
             return StepResult(
                 succeeded=False,
-                error_text="Failed to enable RTC Battery charging",
+                error_text=f"Failed to enable RTC Battery charging: {exc!s}",
                 debug_text=str(exc),
             )
         finally:

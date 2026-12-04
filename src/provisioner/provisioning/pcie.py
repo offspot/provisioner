@@ -35,7 +35,7 @@ class EnablePCIExpressGen3Step(Step):
         except Exception as exc:
             return StepResult(
                 succeeded=False,
-                error_text="Failed to enable PCIeGen3",
+                error_text=f"Failed to enable PCIeGen3: {exc!s}",
                 debug_text=str(exc),
             )
         finally:

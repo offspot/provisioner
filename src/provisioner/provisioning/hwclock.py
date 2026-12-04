@@ -5,7 +5,6 @@ from provisioner.utils.misc import run_step_command
 
 
 class HardwareClockStep(Step):
-
     ident: str = "hwclock"
     name: str = "Set Hardware clock to current time"
     reports_progress: bool = False
@@ -31,4 +30,6 @@ class HardwareClockStep(Step):
         if ps.returncode == 0:
             return StepResult(succeeded=True, debug_text=f"{now!s} UTC")
 
-        return StepResult(succeeded=False, error_text="Failed to write to HW Clock")
+        return StepResult(
+            succeeded=False, error_text=f"Failed to write to HW Clock: {ps.returncode}"
+        )
